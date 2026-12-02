@@ -29,7 +29,7 @@ def get_habit(user_id: str, habit_id: str):
         raise HTTPException(status_code=404, detail="Habit not found")
     return item
 
-@app.post("/habits")
+@app.post("/api/habits")
 def create_habit(habit: dict):
     table.put_item(Item=habit)
     return {"message": "Habit created"}

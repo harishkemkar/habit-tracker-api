@@ -22,6 +22,13 @@ table = dynamodb.Table("habit-habits")
 def root():
     return {"message": "Habit Tracker API is running"}
 
+
+@app.get("/api/habits")
+def get_all_habits():
+    response = table.scan()
+    return response.get("Items", [])
+
+
 @app.get("/api/habits/{user_id}/{habit_id}")
 def get_habit(user_id: str, habit_id: str):
     item = table.get_item(Key={"user_id": user_id, "habit_id": habit_id}).get("Item")

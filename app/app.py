@@ -16,6 +16,7 @@ app.add_middleware(
 # DynamoDB connection (uses AWS creds from env or IAM role)
 dynamodb = boto3.resource("dynamodb", region_name="ap-southeast-1")
 table = dynamodb.Table("habit-habits")
+completion_table = dynamodb.Table("habit-completions")
 
 # Root health check
 @app.get("/")

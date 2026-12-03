@@ -56,3 +56,19 @@ def update_habit(user_id: str, habit_id: str, habit: dict):
 def delete_habit(user_id: str, habit_id: str):
     table.delete_item(Key={"user_id": user_id, "habit_id": habit_id})
     return {"message": "Habit deleted"}
+
+
+@app.post("/api/completions")
+def complete_habit(data: dict):
+    completion_table.put_item(Item=data)
+
+    return {
+        "message": "Habit completed"
+    }
+
+
+@app.get("/api/completions")
+def get_completions():
+    response = completion_table.scan()
+
+    return response.get("Items", [])

@@ -22,7 +22,7 @@ table = dynamodb.Table("habit-habits")
 def root():
     return {"message": "Habit Tracker API is running"}
 
-@app.get("/habits/{user_id}/{habit_id}")
+@app.get("/api/habits/{user_id}/{habit_id}")
 def get_habit(user_id: str, habit_id: str):
     item = table.get_item(Key={"user_id": user_id, "habit_id": habit_id}).get("Item")
     if not item:
@@ -34,7 +34,7 @@ def create_habit(habit: dict):
     table.put_item(Item=habit)
     return {"message": "Habit created"}
 
-@app.put("/habits/{user_id}/{habit_id}")
+@app.put("/api//habits/{user_id}/{habit_id}")
 def update_habit(user_id: str, habit_id: str, habit: dict):
     table.update_item(
         Key={"user_id": user_id, "habit_id": habit_id},
@@ -44,7 +44,7 @@ def update_habit(user_id: str, habit_id: str, habit: dict):
     )
     return {"message": "Habit updated"}
 
-@app.delete("/habits/{user_id}/{habit_id}")
+@app.delete("/api//habits/{user_id}/{habit_id}")
 def delete_habit(user_id: str, habit_id: str):
     table.delete_item(Key={"user_id": user_id, "habit_id": habit_id})
     return {"message": "Habit deleted"}
